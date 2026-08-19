@@ -7,21 +7,113 @@ import FridaySpecial from "./pages/FridaySpecial";
 import BulkOrder from "./pages/BulkOrder";
 import Order from "./pages/Order";
 import Contact from "./pages/Contact";
+import OrderStatus from "./pages/OrderStatus";
+
+import AdminLogin from "./pages/AdminLogin";
+import AdminDashboard from "./pages/AdminDashboard";
+
 import Navbar from "./components/Navbar";
 
 function App() {
   return (
     <BrowserRouter>
-     <Navbar />
+
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/menu" element={<Menu />} />
-        <Route path="/todays-special" element={<TodaysSpecial />} />
-        <Route path="/friday-special" element={<FridaySpecial />} />
-        <Route path="/bulk-order" element={<BulkOrder />} />
-        <Route path="/order" element={<Order />} />
-        <Route path="/contact" element={<Contact />} />
+
+        {/* Customer Pages */}
+        <Route
+          path="/"
+          element={
+            <>
+              <Navbar />
+              <Home />
+            </>
+          }
+        />
+
+        <Route
+          path="/menu"
+          element={
+            <>
+              <Navbar />
+              <Menu />
+            </>
+          }
+        />
+
+        <Route
+          path="/todays-special"
+          element={
+            <>
+              <Navbar />
+              <TodaysSpecial />
+            </>
+          }
+        />
+
+        <Route
+          path="/friday-special"
+          element={
+            <>
+              <Navbar />
+              <FridaySpecial />
+            </>
+          }
+        />
+
+        <Route
+          path="/bulk-order"
+          element={
+            <>
+              <Navbar />
+              <BulkOrder />
+            </>
+          }
+        />
+
+        <Route
+          path="/order"
+          element={
+            <>
+              <Navbar />
+              <Order />
+            </>
+          }
+        />
+
+        <Route
+          path="/order-status"
+          element={
+            <>
+              <Navbar />
+              <OrderStatus />
+            </>
+          }
+        />
+
+        <Route
+          path="/contact"
+          element={
+            <>
+              <Navbar />
+              <Contact />
+            </>
+          }
+        />
+
+        {/* Admin Pages */}
+        <Route
+          path="/admin/login"
+          element={<AdminLogin />}
+        />
+
+        <Route
+          path="/admin/dashboard"
+          element={<AdminDashboard />}
+        />
+
       </Routes>
+
     </BrowserRouter>
   );
 }

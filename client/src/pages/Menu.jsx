@@ -3,158 +3,141 @@ import { useEffect, useState } from "react";
 function Menu() {
   const [menuItems, setMenuItems] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch("http://localhost:5001/api/menu")
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Failed to fetch menu");
-        }
+    const fetchMenu = async () => {
+      try {
+        const response = await fetch(
+          "http://localhost:5001/api/menu"
+        );
 
-        return response.json();
-      })
-      .then((data) => {
-        setMenuItems(data);
+        const data = await response.json();
+
+        // Sirf currently available regular menu items
+        const regularMenu = data.filter(
+          (item) =>
+            item.available === true &&
+            item.isFridaySpecial !== true
+        );
+
+        setMenuItems(regularMenu);
+      } catch (error) {
+        console.error("Failed to fetch menu:", error);
+      } finally {
         setLoading(false);
-      })
-      .catch((error) => {
-        console.error(error);
-        setError("Unable to load menu.");
-        setLoading(false);
-      });
+      }
+    };
+
+    fetchMenu();
   }, []);
 
   return (
-    <main className="min-h-screen bg-[#fffaf5]">
+    <main className="min-h-screen bg-[#fffaf5] px-6 py-12">
 
-      {/* Header */}
-      <section className="bg-[#fff1df] py-16">
-        <div className="max-w-5xl mx-auto px-6 text-center">
+      <div className="max-w-7xl mx-auto">
 
-          <p className="text-orange-600 font-semibold uppercase tracking-wider">
-            Halime's Home Kitchen
+        {/* Heading */}
+        <div className="text-center mb-10">
+
+          <p className="text-orange-600 font-semibold">
+            Our Menu
           </p>
 
-          <h1 className="mt-3 text-5xl font-bold text-gray-900">
-            Our Menu
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mt-2">
+            Homemade Food Menu 🍽️
           </h1>
 
-          <p className="mt-4 text-lg text-gray-600">
-            Homemade food prepared fresh with love.
+          <p className="text-gray-600 mt-3">
+            Fresh and delicious homemade food from Halime's Home Kitchen.
           </p>
 
         </div>
-      </section>
 
+        {/* Loading */}
+        {loading && (
+          <p className="text-center text-gray-500">
+            Loading menu...
+          </p>
+        )}
 
-      {/* Menu */}
-      <section className="py-16">
-        <div className="max-w-6xl mx-auto px-6">
+        {/* Empty */}
+        {!loading && menuItems.length === 0 && (
+          <div className="text-center bg-white border border-gray-200 rounded-2xl p-10">
 
-          {loading && (
-            <div className="text-center py-10">
-              <p className="text-gray-500 text-lg">
-                Loading menu...
-              </p>
-            </div>
-          )}
+            <h2 className="text-xl font-bold text-gray-900">
+              No menu items available
+            </h2>
 
+            <p className="text-gray-500 mt-2">
+              Please check again later.
+            </p>
 
-          {error && (
-            <div className="text-center py-10">
-              <p className="text-red-500 text-lg">
-                {error}
-              </p>
-            </div>
-          )}
+          </div>
+        )}
 
+        {/* Menu Cards */}
+        {!loading && menuItems.length > 0 && (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
-          {!loading && !error && menuItems.length === 0 && (
-            <div className="text-center py-10">
-              <p className="text-gray-500 text-lg">
-                No menu items available.
-              </p>
-            </div>
-          )}
+            {menuItems.map((item) => (
+              <div
+                key={item._id}
+                className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm"
+              >
 
+                {/* Image */}
+                {item.image ? (
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    className="w-full h-52 object-cover"
+                  />
+                ) : (
+                  <div className="w-full h-52 bg-orange-100 flex items-center justify-center text-5xl">
+                    🍽️
+                  </div>
+                )}
 
-          {!loading && !error && menuItems.length > 0 && (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                {/* Content */}
+                <div className="p-5">
 
-              {menuItems.map((item) => (
-                <div
-                  key={item._id}
-                  className="bg-white rounded-3xl overflow-hidden border border-gray-200 shadow-sm hover:shadow-lg transition"
-                >
+                  <div className="flex items-start justify-between gap-3">
 
-                  {/* Image */}
-                  <div className="h-52 bg-orange-100 flex items-center justify-center">
+                    <h2 className="text-xl font-bold text-gray-900">
+                      {item.name}
+                    </h2>
 
-                    {item.image ? (
-                      <img
-                        src={item.image}
-                        alt={item.name}
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <span className="text-6xl">
-                        🍽️
-                      </span>
-                    )}
+                    <span className="text-orange-600 font-bold whitespace-nowrap">
+                      ₹{item.price}
+                    </span>
 
                   </div>
 
+                  <p className="text-sm text-gray-500 mt-2">
+                    {item.category}
+                  </p>
 
-                  {/* Details */}
-                  <div className="p-6">
-
-                    <div className="flex items-start justify-between gap-4">
-
-                      <h2 className="text-xl font-bold text-gray-900">
-                        {item.name}
-                      </h2>
-
-                      <span className="text-orange-600 font-bold whitespace-nowrap">
-                        ₹{item.price}
-                      </span>
-
-                    </div>
-
-
-                    <p className="mt-3 text-gray-600">
+                  {item.description && (
+                    <p className="text-gray-600 mt-3">
                       {item.description}
                     </p>
+                  )}
 
-
-                    <div className="mt-5 flex items-center justify-between">
-
-                      <span className="text-sm text-gray-500">
-                        {item.category}
-                      </span>
-
-                      {item.available ? (
-                        <span className="text-sm font-semibold text-green-600">
-                          Available
-                        </span>
-                      ) : (
-                        <span className="text-sm font-semibold text-red-500">
-                          Currently Unavailable
-                        </span>
-                      )}
-
-                    </div>
-
-                  </div>
+                  <button
+                    className="w-full mt-5 bg-orange-600 text-white py-3 rounded-lg font-semibold hover:bg-orange-700"
+                  >
+                    Order Now
+                  </button>
 
                 </div>
-              ))}
 
-            </div>
-          )}
+              </div>
+            ))}
 
-        </div>
-      </section>
+          </div>
+        )}
+
+      </div>
 
     </main>
   );
