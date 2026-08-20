@@ -5,6 +5,7 @@ function AdminDashboard() {
 
   const [menuItems, setMenuItems] = useState([]);
   const [orders, setOrders] = useState([]);
+  const [activeSection, setActiveSection] = useState("dashboard");
   const [bulkOrders, setBulkOrders] = useState([]);
 
   const [loading, setLoading] = useState(true);
@@ -547,54 +548,28 @@ function AdminDashboard() {
             <nav className="hidden md:flex items-center gap-2">
 
               <button
-                onClick={() => {
-                  window.scrollTo({
-                    top: 0,
-                    behavior: "smooth",
-                  });
-                }}
+                onClick={() => setActiveSection("dashboard")}
                 className="px-4 py-2 rounded-lg font-semibold text-gray-700 hover:bg-orange-50 hover:text-orange-600"
               >
                 Dashboard
               </button>
 
               <button
-                onClick={() => {
-                  document
-                    .getElementById("menu-management")
-                    ?.scrollIntoView({
-                      behavior: "smooth",
-                      block: "start",
-                    });
-                }}
+                onClick={() => setActiveSection("menu")}
                 className="px-4 py-2 rounded-lg font-semibold text-gray-700 hover:bg-orange-50 hover:text-orange-600"
               >
                 Menu Management
               </button>
 
               <button
-                onClick={() => {
-                  document
-                    .getElementById("orders-management")
-                    ?.scrollIntoView({
-                      behavior: "smooth",
-                      block: "start",
-                    });
-                }}
+                onClick={() => setActiveSection("orders")}
                 className="px-4 py-2 rounded-lg font-semibold text-gray-700 hover:bg-orange-50 hover:text-orange-600"
               >
                 Orders Management
               </button>
 
               <button
-                onClick={() => {
-                  document
-                    .getElementById("bulk-orders-management")
-                    ?.scrollIntoView({
-                      behavior: "smooth",
-                      block: "start",
-                    });
-                }}
+                onClick={() => setActiveSection("bulk")}
                 className="px-4 py-2 rounded-lg font-semibold text-gray-700 hover:bg-orange-50 hover:text-orange-600"
               >
                 Bulk Orders
@@ -643,82 +618,120 @@ function AdminDashboard() {
             STATS
         ===================================================== */}
 
-        <div className="grid md:grid-cols-4 gap-6 mb-8">
+        <div className="grid md:grid-cols-3 gap-6 mb-8">
 
-          {/* Menu Items */}
+  {/* Total Menu Items */}
 
-          <div className="bg-white rounded-2xl border border-gray-200 p-6">
+  <div className="bg-white rounded-2xl border border-gray-200 p-6">
 
-            <p className="text-gray-500">
-              Total Menu Items
-            </p>
+    <p className="text-gray-500">
+      Total Menu Items
+    </p>
 
-            <h2 className="text-3xl font-bold text-gray-900 mt-2">
-              {menuItems.length}
-            </h2>
+    <h2 className="text-3xl font-bold text-gray-900 mt-2">
+      {menuItems.length}
+    </h2>
 
-          </div>
+  </div>
 
-          {/* Available Items */}
 
-          <div className="bg-white rounded-2xl border border-gray-200 p-6">
+  {/* Available Items */}
 
-            <p className="text-gray-500">
-              Available Items
-            </p>
+  <div className="bg-white rounded-2xl border border-gray-200 p-6">
 
-            <h2 className="text-3xl font-bold text-green-600 mt-2">
-              {
-                menuItems.filter(
-                  (item) => item.available
-                ).length
-              }
-            </h2>
+    <p className="text-gray-500">
+      Available Items
+    </p>
 
-          </div>
+    <h2 className="text-3xl font-bold text-green-600 mt-2">
+      {
+        menuItems.filter(
+          (item) => item.available
+        ).length
+      }
+    </h2>
 
-          {/* Today's Special */}
+  </div>
 
-          <div className="bg-white rounded-2xl border border-gray-200 p-6">
 
-            <p className="text-gray-500">
-              Today's Special
-            </p>
+  {/* Today's Special */}
 
-            <h2 className="text-3xl font-bold text-orange-600 mt-2">
-              {
-                menuItems.filter(
-                  (item) => item.isTodaysSpecial
-                ).length
-              }
-            </h2>
+  <div className="bg-white rounded-2xl border border-gray-200 p-6">
 
-          </div>
+    <p className="text-gray-500">
+      Today's Special
+    </p>
 
-          {/* Total Orders */}
+    <h2 className="text-3xl font-bold text-orange-600 mt-2">
+      {
+        menuItems.filter(
+          (item) => item.isTodaysSpecial
+        ).length
+      }
+    </h2>
 
-          <div className="bg-white rounded-2xl border border-gray-200 p-6">
+  </div>
 
-            <p className="text-gray-500">
-              Total Orders
-            </p>
 
-            <h2 className="text-3xl font-bold text-blue-600 mt-2">
-              {orders.length}
-            </h2>
+  {/* Total Orders */}
 
-          </div>
+  <div className="bg-white rounded-2xl border border-gray-200 p-6">
 
-        </div>
+    <p className="text-gray-500">
+      Total Orders
+    </p>
+
+    <h2 className="text-3xl font-bold text-blue-600 mt-2">
+      {orders.length}
+    </h2>
+
+  </div>
+
+
+  {/* Pending Orders */}
+
+  <div className="bg-white rounded-2xl border border-gray-200 p-6">
+
+    <p className="text-gray-500">
+      Pending Orders
+    </p>
+
+    <h2 className="text-3xl font-bold text-yellow-600 mt-2">
+      {
+        orders.filter(
+          (order) => order.status === "Pending"
+        ).length
+      }
+    </h2>
+
+  </div>
+
+
+  {/* Bulk Enquiries */}
+
+  <div className="bg-white rounded-2xl border border-gray-200 p-6">
+
+    <p className="text-gray-500">
+      Bulk Enquiries
+    </p>
+
+    <h2 className="text-3xl font-bold text-purple-600 mt-2">
+      {bulkOrders.length}
+    </h2>
+
+  </div>
+
+</div>
 
         {/* =====================================================
             MENU MANAGEMENT
         ===================================================== */}
 
-        <div
-          id="menu-management"
-          className="bg-white rounded-2xl border border-gray-200 p-6"
-        >
+        {activeSection === "menu" && (
+  <div
+    id="menu-management"
+    className="bg-white rounded-2xl border border-gray-200 p-6"
+  >
 
           {/* Header */}
 
@@ -1010,14 +1023,17 @@ function AdminDashboard() {
 
         </div>
 
+        )}
+
         {/* =====================================================
             ORDERS MANAGEMENT
         ===================================================== */}
 
-        <div
-          id="orders-management"
-          className="bg-white rounded-2xl border border-gray-200 p-6 mt-8"
-        >
+        {activeSection === "orders" && (
+  <div
+    id="orders-management"
+    className="bg-white rounded-2xl border border-gray-200 p-6 mt-8"
+  >
 
           {/* Orders Header */}
 
@@ -1233,14 +1249,17 @@ function AdminDashboard() {
 
         </div>
 
+        )}
+
         {/* =====================================================
             BULK ORDER MANAGEMENT
         ===================================================== */}
 
-        <div
-          id="bulk-orders-management"
-          className="bg-white rounded-2xl border border-gray-200 p-6 mt-8"
-        >
+        {activeSection === "bulk" && (
+  <div
+    id="bulk-orders-management"
+    className="..."
+  >
 
           {/* Header */}
 
@@ -1418,7 +1437,7 @@ function AdminDashboard() {
           </span>
 
           <span className="font-semibold text-orange-600">
-            {item.quantity} Kg
+            {item.quantityKg} Kg
           </span>
 
         </div>
@@ -1492,6 +1511,7 @@ function AdminDashboard() {
             )}
 
         </div>
+        )}
 
       </div>
 
