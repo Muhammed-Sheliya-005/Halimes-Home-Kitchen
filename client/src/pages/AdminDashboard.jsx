@@ -534,7 +534,7 @@ function AdminDashboard() {
             <div className="shrink-0">
 
               <h2 className="text-xl font-bold text-gray-900">
-                Halime's Home Kitchen
+                Halima's Home Kitchen
               </h2>
 
               <p className="text-sm text-gray-500">
@@ -609,7 +609,7 @@ function AdminDashboard() {
           </h1>
 
           <p className="text-gray-600 mt-3">
-            Manage Halime's Home Kitchen from here.
+            Manage Halima's Home Kitchen from here.
           </p>
 
         </div>
@@ -1024,495 +1024,666 @@ function AdminDashboard() {
         </div>
 
         )}
+{/* =====================================================
+    ORDERS MANAGEMENT
+===================================================== */}
 
-        {/* =====================================================
-            ORDERS MANAGEMENT
-        ===================================================== */}
-
-        {activeSection === "orders" && (
+{activeSection === "orders" && (
   <div
     id="orders-management"
-    className="bg-white rounded-2xl border border-gray-200 p-6 mt-8"
+    className="mt-8"
   >
 
-          {/* Orders Header */}
+    {/* Orders Header */}
+    <div className="mb-7">
+      <div className="flex items-center gap-3">
+        <div className="w-11 h-11 rounded-xl bg-orange-100 flex items-center justify-center text-2xl">
+          🛍️
+        </div>
 
-          <div className="mb-6">
+        <div>
+          <h2 className="text-2xl font-bold text-gray-900">
+            Orders Management
+          </h2>
 
-            <h2 className="text-2xl font-bold text-gray-900">
-              Orders Management
-            </h2>
+          <p className="text-gray-500 mt-1">
+            View customer orders and update their status.
+          </p>
+        </div>
+      </div>
+    </div>
 
-            <p className="text-gray-500 mt-1">
-              View customer orders and update their status.
-            </p>
+    {/* Orders Error */}
+    {ordersError && (
+      <div className="mb-5 bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded-xl">
+        {ordersError}
+      </div>
+    )}
 
-          </div>
+    {/* Orders Loading */}
+    {ordersLoading && (
+      <div className="bg-white rounded-2xl border border-gray-200 p-10 text-center shadow-sm">
+        <p className="text-gray-500">
+          Loading orders...
+        </p>
+      </div>
+    )}
 
-          {/* Orders Error */}
+    {/* Orders List */}
+    {!ordersLoading && orders.length > 0 && (
+      <div className="space-y-8">
 
-          {ordersError && (
-            <div className="mb-5 bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded-lg">
-              {ordersError}
-            </div>
-          )}
+        {orders.map((order, index) => (
 
-          {/* Orders Loading */}
+          <div
+            key={order._id}
+            className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden"
+          >
 
-          {ordersLoading && (
-            <p className="text-gray-500 py-8 text-center">
-              Loading orders...
-            </p>
-          )}
+            {/* =========================
+                ORDER TOP HEADER
+            ========================= */}
 
-          {/* Orders List */}
+            <div className="bg-gray-50 border-b border-gray-200 px-6 py-5">
 
-          {!ordersLoading && orders.length > 0 && (
+              <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
 
-            <div className="space-y-5">
+                <div className="flex items-center gap-4">
 
-              {orders.map((order) => (
-
-                <div
-                  key={order._id}
-                  className="border border-gray-200 rounded-xl p-5"
-                >
-
-                  {/* Customer Information */}
-
-                  <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-5">
-
-                    <div className="flex-1">
-
-                      <h3 className="text-xl font-bold text-gray-900">
-                        {order.customerName || "Customer"}
-                      </h3>
-
-                      {order.mobile && (
-                        <p className="text-gray-600 mt-1">
-                          📞 {order.mobile}
-                        </p>
-                      )}
-
-                      {order.address && (
-                        <p className="text-gray-600 mt-1 whitespace-pre-line">
-                          📍 {order.address}
-                        </p>
-                      )}
-
-                    </div>
-
-                    {/* Status */}
-
-                    <div className="flex flex-col items-start lg:items-end gap-2">
-
-                      <span
-                        className={`px-3 py-1 rounded-full text-sm font-semibold ${getStatusStyle(
-                          order.status
-                        )}`}
-                      >
-                        Status: {order.status || "Pending"}
-                      </span>
-
-                      <select
-                        value={
-                          order.status || "Pending"
-                        }
-                        onChange={(e) =>
-                          handleOrderStatusChange(
-                            order._id,
-                            e.target.value
-                          )
-                        }
-                        className="border border-gray-300 rounded-lg px-4 py-2 bg-white outline-none focus:ring-2 focus:ring-orange-500"
-                      >
-
-                        <option value="Pending">
-                          Pending
-                        </option>
-
-                        <option value="Confirmed">
-                          Confirmed
-                        </option>
-
-                        <option value="Preparing">
-                          Preparing
-                        </option>
-
-                        <option value="Completed">
-                          Completed
-                        </option>
-
-                        <option value="Cancelled">
-                          Cancelled
-                        </option>
-
-                      </select>
-
-                    </div>
-
+                  {/* Order Number */}
+                  <div className="w-12 h-12 rounded-xl bg-orange-600 text-white flex items-center justify-center font-bold text-lg">
+                    #{index + 1}
                   </div>
 
-                  {/* Divider */}
-
-                  <div className="border-t border-gray-200 my-5"></div>
-
-                  {/* Ordered Items */}
-
                   <div>
+                    <p className="text-xs uppercase tracking-wider text-gray-500 font-semibold">
+                      Customer Order
+                    </p>
 
-                    <h4 className="font-semibold text-gray-900 mb-3">
-                      Ordered Items
-                    </h4>
+                    <h3 className="text-xl font-bold text-gray-900 mt-1">
+                      {order.customerName || "Customer"}
+                    </h3>
+                  </div>
 
-                    {order.items &&
-                    Array.isArray(order.items) &&
-                    order.items.length > 0 ? (
+                </div>
 
-                      <div className="space-y-2">
+                {/* Status */}
+                <div className="flex items-center gap-3">
 
-                        {order.items.map(
-                          (item, index) => (
+                  <span
+                    className={`px-4 py-2 rounded-full text-sm font-semibold ${getStatusStyle(
+                      order.status
+                    )}`}
+                  >
+                    {order.status || "Pending"}
+                  </span>
 
-                            <div
-                              key={
-                                item._id || index
-                              }
-                              className="flex items-center justify-between bg-gray-50 rounded-lg px-4 py-3"
-                            >
+                  <select
+                    value={order.status || "Pending"}
+                    onChange={(e) =>
+                      handleOrderStatusChange(
+                        order._id,
+                        e.target.value
+                      )
+                    }
+                    className="border border-gray-300 rounded-lg px-4 py-2 bg-white outline-none focus:ring-2 focus:ring-orange-500"
+                  >
+                    <option value="Pending">
+                      Pending
+                    </option>
 
-                              <div>
+                    <option value="Confirmed">
+                      Confirmed
+                    </option>
 
-                                <p className="font-medium text-gray-900">
-                                  {getItemName(item)}
-                                </p>
+                    <option value="Preparing">
+                      Preparing
+                    </option>
 
-                              </div>
+                    <option value="Completed">
+                      Completed
+                    </option>
 
-                              <div className="font-semibold text-gray-700">
-                                ×{" "}
-                                {item.quantity || 1}
-                              </div>
+                    <option value="Cancelled">
+                      Cancelled
+                    </option>
+                  </select>
 
+                </div>
+
+              </div>
+
+            </div>
+
+
+            {/* =========================
+                CUSTOMER DETAILS
+            ========================= */}
+
+            <div className="px-6 py-5">
+
+              <div className="grid md:grid-cols-2 gap-4">
+
+                {order.mobile && (
+                  <div className="bg-gray-50 rounded-xl p-4">
+                    <p className="text-xs text-gray-500 uppercase font-semibold">
+                      Mobile Number
+                    </p>
+
+                    <p className="text-gray-900 font-medium mt-1">
+                      📞 {order.mobile}
+                    </p>
+                  </div>
+                )}
+
+                {order.address && (
+                  <div className="bg-gray-50 rounded-xl p-4">
+                    <p className="text-xs text-gray-500 uppercase font-semibold">
+                      Delivery Address
+                    </p>
+
+                    <p className="text-gray-900 font-medium mt-1 whitespace-pre-line">
+                      📍 {order.address}
+                    </p>
+                  </div>
+                )}
+
+              </div>
+
+
+              {/* =========================
+                  ORDERED ITEMS
+              ========================= */}
+
+              <div className="mt-7">
+
+                <div className="flex items-center justify-between mb-4">
+
+                  <h4 className="text-lg font-bold text-gray-900">
+                    Ordered Items
+                  </h4>
+
+                  <span className="text-sm text-gray-500">
+                    {order.items?.length || 0} item(s)
+                  </span>
+
+                </div>
+
+
+                {order.items &&
+                Array.isArray(order.items) &&
+                order.items.length > 0 ? (
+
+                  <div className="space-y-3">
+
+                    {order.items.map(
+                      (item, itemIndex) => (
+
+                        <div
+                          key={
+                            item._id || itemIndex
+                          }
+                          className="flex items-center justify-between bg-gray-50 hover:bg-orange-50 border border-gray-100 rounded-xl px-5 py-4 transition"
+                        >
+
+                          <div className="flex items-center gap-3">
+
+                            <div className="w-9 h-9 rounded-lg bg-white border border-gray-200 flex items-center justify-center">
+                              🍽️
                             </div>
 
-                          )
-                        )}
+                            <p className="font-semibold text-gray-900">
+                              {getItemName(item)}
+                            </p>
 
-                      </div>
+                          </div>
 
-                    ) : (
+                          <div className="bg-white border border-gray-200 px-3 py-1.5 rounded-lg">
+                            <span className="font-bold text-gray-700">
+                              × {item.quantity || 1}
+                            </span>
+                          </div>
 
-                      <p className="text-gray-500">
-                        No items found.
-                      </p>
+                        </div>
 
+                      )
                     )}
 
                   </div>
 
-                  {/* Total */}
+                ) : (
 
-                  <div className="border-t border-gray-200 mt-5 pt-5 flex items-center justify-between">
+                  <p className="text-gray-500 bg-gray-50 rounded-xl p-4">
+                    No items found.
+                  </p>
 
-                    <span className="text-gray-600 font-medium">
-                      Order Total
-                    </span>
+                )}
 
-                    <span className="text-2xl font-bold text-orange-600">
-                      ₹{getOrderTotal(order)}
-                    </span>
+              </div>
+
+
+              {/* =========================
+                  ORDER TOTAL
+              ========================= */}
+
+              <div className="mt-7 pt-5 border-t border-gray-200 flex items-center justify-between">
+
+                <div>
+                  <p className="text-sm text-gray-500">
+                    Total Amount
+                  </p>
+
+                  <p className="text-gray-900 font-semibold mt-1">
+                    Order Total
+                  </p>
+                </div>
+
+                <span className="text-2xl font-bold text-orange-600">
+                  ₹{getOrderTotal(order)}
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        ))}
+
+      </div>
+    )}
+
+
+    {/* Empty Orders */}
+    {!ordersLoading && orders.length === 0 && (
+
+      <div className="bg-white rounded-2xl border border-gray-200 shadow-sm text-center py-14">
+
+        <div className="text-5xl mb-4">
+          📦
+        </div>
+
+        <p className="text-gray-900 font-semibold text-lg">
+          No orders found
+        </p>
+
+        <p className="text-gray-500 mt-1">
+          Customer orders will appear here.
+        </p>
+
+      </div>
+
+    )}
+
+  </div>
+)}
+{/* =====================================================
+    BULK ORDER MANAGEMENT
+===================================================== */}
+
+{activeSection === "bulk" && (
+  <div
+    id="bulk-orders-management"
+    className="mt-8"
+  >
+
+    {/* Header */}
+    <div className="mb-7">
+      <div className="flex items-center gap-3">
+
+        <div className="w-11 h-11 rounded-xl bg-orange-100 flex items-center justify-center text-2xl">
+          🎉
+        </div>
+
+        <div>
+          <h2 className="text-2xl font-bold text-gray-900">
+            Bulk Order Management
+          </h2>
+
+          <p className="text-gray-500 mt-1">
+            View party and catering enquiries and manage their status.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+
+    {/* Error */}
+    {bulkOrdersError && (
+      <div className="mb-5 bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded-xl">
+        {bulkOrdersError}
+      </div>
+    )}
+
+
+    {/* Loading */}
+    {bulkOrdersLoading && (
+      <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-10 text-center">
+        <p className="text-gray-500">
+          Loading bulk order enquiries...
+        </p>
+      </div>
+    )}
+
+
+    {/* Bulk Orders */}
+    {!bulkOrdersLoading && bulkOrders.length > 0 && (
+
+      <div className="space-y-8">
+
+        {bulkOrders.map((bulkOrder, index) => (
+
+          <div
+            key={bulkOrder._id}
+            className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden"
+          >
+
+            {/* =========================
+                BULK ORDER HEADER
+            ========================= */}
+
+            <div className="bg-gray-50 border-b border-gray-200 px-6 py-5">
+
+              <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+
+                <div className="flex items-center gap-4">
+
+                  {/* Enquiry Number */}
+                  <div className="w-12 h-12 rounded-xl bg-orange-600 text-white flex items-center justify-center font-bold text-lg">
+                    #{index + 1}
+                  </div>
+
+                  <div>
+
+                    <p className="text-xs uppercase tracking-wider text-gray-500 font-semibold">
+                      Party / Catering Enquiry
+                    </p>
+
+                    <h3 className="text-xl font-bold text-gray-900 mt-1">
+                      {bulkOrder.name}
+                    </h3>
 
                   </div>
 
                 </div>
 
-              ))}
+
+                {/* Status */}
+                <div className="flex items-center gap-3">
+
+                  <span
+                    className={`px-4 py-2 rounded-full text-sm font-semibold ${getBulkStatusStyle(
+                      bulkOrder.status
+                    )}`}
+                  >
+                    {bulkOrder.status || "Pending"}
+                  </span>
+
+                  <select
+                    value={bulkOrder.status || "Pending"}
+                    onChange={(e) =>
+                      handleBulkOrderStatusChange(
+                        bulkOrder._id,
+                        e.target.value
+                      )
+                    }
+                    className="border border-gray-300 rounded-lg px-4 py-2 bg-white outline-none focus:ring-2 focus:ring-orange-500"
+                  >
+
+                    <option value="Pending">
+                      Pending
+                    </option>
+
+                    <option value="Contacted">
+                      Contacted
+                    </option>
+
+                    <option value="Accepted">
+                      Accepted
+                    </option>
+
+                    <option value="Rejected">
+                      Rejected
+                    </option>
+
+                  </select>
+
+                </div>
+
+              </div>
 
             </div>
 
-          )}
 
-          {/* Empty Orders */}
+            {/* =========================
+                CUSTOMER DETAILS
+            ========================= */}
 
-          {!ordersLoading && orders.length === 0 && (
+            <div className="px-6 py-5">
 
-            <div className="text-center py-10">
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
 
-              <p className="text-gray-500 text-lg">
-                No orders found.
-              </p>
+                {/* Mobile */}
+                <div className="bg-gray-50 rounded-xl p-4">
+
+                  <p className="text-xs text-gray-500 uppercase font-semibold">
+                    Mobile Number
+                  </p>
+
+                  <p className="text-gray-900 font-medium mt-1">
+                    📞 {bulkOrder.mobile}
+                  </p>
+
+                </div>
+
+
+                {/* Event */}
+                <div className="bg-gray-50 rounded-xl p-4">
+
+                  <p className="text-xs text-gray-500 uppercase font-semibold">
+                    Event Type
+                  </p>
+
+                  <p className="text-gray-900 font-medium mt-1">
+                    🎉 {bulkOrder.eventType}
+                  </p>
+
+                </div>
+
+
+                {/* Date */}
+                <div className="bg-gray-50 rounded-xl p-4">
+
+                  <p className="text-xs text-gray-500 uppercase font-semibold">
+                    Event Date
+                  </p>
+
+                  <p className="text-gray-900 font-medium mt-1">
+                    📅{" "}
+                    {new Date(
+                      bulkOrder.date
+                    ).toLocaleDateString()}
+                  </p>
+
+                </div>
+
+              </div>
+
+
+              {/* =========================
+                  PEOPLE / BOXES
+              ========================= */}
+
+              <div className="mt-5">
+
+                <div className="bg-orange-50 border border-orange-100 rounded-xl p-4">
+
+                  <p className="text-xs text-orange-600 uppercase font-semibold">
+                    Number of People / Boxes
+                  </p>
+
+                  <p className="text-xl font-bold text-gray-900 mt-1">
+                    {bulkOrder.people}
+                  </p>
+
+                </div>
+
+              </div>
+
+
+              {/* =========================
+                  REQUIRED FOOD ITEMS
+              ========================= */}
+
+              <div className="mt-7">
+
+                <div className="flex items-center justify-between mb-4">
+
+                  <h4 className="text-lg font-bold text-gray-900">
+                    Required Food Items
+                  </h4>
+
+                  {Array.isArray(bulkOrder.items) && (
+                    <span className="text-sm text-gray-500">
+                      {bulkOrder.items.length} item(s)
+                    </span>
+                  )}
+
+                </div>
+
+
+                <div className="bg-gray-50 border border-gray-100 rounded-xl p-4">
+
+                  {Array.isArray(bulkOrder.items) ? (
+
+                    <div className="space-y-3">
+
+                      {bulkOrder.items.map(
+                        (item, itemIndex) => (
+
+                          <div
+                            key={itemIndex}
+                            className="flex items-center justify-between bg-white border border-gray-100 rounded-lg px-4 py-3"
+                          >
+
+                            <div className="flex items-center gap-3">
+
+                              <div className="w-9 h-9 rounded-lg bg-orange-50 flex items-center justify-center">
+                                🍽️
+                              </div>
+
+                              <span className="font-semibold text-gray-800">
+                                {item.name}
+                              </span>
+
+                            </div>
+
+                            <span className="font-bold text-orange-600">
+                              {item.quantityKg} Kg
+                            </span>
+
+                          </div>
+
+                        )
+                      )}
+
+                    </div>
+
+                  ) : (
+
+                    <p className="text-gray-700 whitespace-pre-line">
+                      {bulkOrder.items}
+                    </p>
+
+                  )}
+
+                </div>
+
+              </div>
+
+
+              {/* =========================
+                  ADDITIONAL MESSAGE
+              ========================= */}
+
+              {bulkOrder.message && (
+
+                <div className="mt-7">
+
+                  <h4 className="text-lg font-bold text-gray-900 mb-3">
+                    Additional Message
+                  </h4>
+
+                  <div className="bg-gray-50 border border-gray-100 rounded-xl p-5 text-gray-700">
+                    {bulkOrder.message}
+                  </div>
+
+                </div>
+
+              )}
+
+
+              {/* =========================
+                  ENQUIRY ID
+              ========================= */}
+
+              <div className="mt-7 pt-5 border-t border-gray-200">
+
+                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+
+                  <div>
+                    <p className="text-xs uppercase tracking-wider text-gray-500 font-semibold">
+                      Enquiry ID
+                    </p>
+
+                    <p className="text-sm font-mono text-gray-700 break-all mt-1">
+                      {bulkOrder._id}
+                    </p>
+                  </div>
+
+                  <div className="text-2xl">
+                    📋
+                  </div>
+
+                </div>
+
+              </div>
 
             </div>
-
-          )}
-
-        </div>
-
-        )}
-
-        {/* =====================================================
-            BULK ORDER MANAGEMENT
-        ===================================================== */}
-
-        {activeSection === "bulk" && (
-  <div
-    id="bulk-orders-management"
-    className="..."
-  >
-
-          {/* Header */}
-
-          <div className="mb-6">
-
-            <h2 className="text-2xl font-bold text-gray-900">
-              Bulk Order Management
-            </h2>
-
-            <p className="text-gray-500 mt-1">
-              View party and catering enquiries and manage their status.
-            </p>
 
           </div>
 
-          {/* Error */}
+        ))}
 
-          {bulkOrdersError && (
-            <div className="mb-5 bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded-lg">
-              {bulkOrdersError}
-            </div>
-          )}
+      </div>
 
-          {/* Loading */}
+    )}
 
-          {bulkOrdersLoading && (
-            <p className="text-gray-500 py-8 text-center">
-              Loading bulk order enquiries...
-            </p>
-          )}
 
-          {/* Bulk Orders List */}
+    {/* Empty */}
+    {!bulkOrdersLoading && bulkOrders.length === 0 && (
 
-          {!bulkOrdersLoading &&
-            bulkOrders.length > 0 && (
+      <div className="bg-white rounded-2xl border border-gray-200 shadow-sm text-center py-14">
 
-              <div className="space-y-5">
-
-                {bulkOrders.map((bulkOrder) => (
-
-                  <div
-                    key={bulkOrder._id}
-                    className="border border-gray-200 rounded-xl p-5"
-                  >
-
-                    {/* Customer + Status */}
-
-                    <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-5">
-
-                      {/* Customer Details */}
-
-                      <div className="flex-1">
-
-                        <h3 className="text-xl font-bold text-gray-900">
-                          {bulkOrder.name}
-                        </h3>
-
-                        <p className="text-gray-600 mt-1">
-                          📞 {bulkOrder.mobile}
-                        </p>
-
-                        <p className="text-gray-600 mt-1">
-                          🎉 {bulkOrder.eventType}
-                        </p>
-
-                      </div>
-
-                      {/* Status */}
-
-                      <div className="flex flex-col items-start lg:items-end gap-2">
-
-                        <span
-                          className={`px-3 py-1 rounded-full text-sm font-semibold ${getBulkStatusStyle(
-                            bulkOrder.status
-                          )}`}
-                        >
-                          Status:{" "}
-                          {bulkOrder.status ||
-                            "Pending"}
-                        </span>
-
-                        <select
-                          value={
-                            bulkOrder.status ||
-                            "Pending"
-                          }
-                          onChange={(e) =>
-                            handleBulkOrderStatusChange(
-                              bulkOrder._id,
-                              e.target.value
-                            )
-                          }
-                          className="border border-gray-300 rounded-lg px-4 py-2 bg-white outline-none focus:ring-2 focus:ring-orange-500"
-                        >
-
-                          <option value="Pending">
-                            Pending
-                          </option>
-
-                          <option value="Contacted">
-                            Contacted
-                          </option>
-
-                          <option value="Accepted">
-                            Accepted
-                          </option>
-
-                          <option value="Rejected">
-                            Rejected
-                          </option>
-
-                        </select>
-
-                      </div>
-
-                    </div>
-
-                    {/* Divider */}
-
-                    <div className="border-t border-gray-200 my-5"></div>
-
-                    {/* Event Details */}
-
-                    <div className="grid md:grid-cols-2 gap-4">
-
-                      <div className="bg-gray-50 rounded-lg p-4">
-
-                        <p className="text-sm text-gray-500">
-                          Event Date
-                        </p>
-
-                        <p className="font-semibold text-gray-900 mt-1">
-                          {new Date(
-                            bulkOrder.date
-                          ).toLocaleDateString()}
-                        </p>
-
-                      </div>
-
-                      <div className="bg-gray-50 rounded-lg p-4">
-
-                        <p className="text-sm text-gray-500">
-                          Number of People / Boxes
-                        </p>
-
-                        <p className="font-semibold text-gray-900 mt-1">
-                          {bulkOrder.people}
-                        </p>
-
-                      </div>
-
-                    </div>
-
-                    {/* Required Food Items */}
-
-<div className="mt-5">
-
-  <h4 className="font-semibold text-gray-900 mb-3">
-    Required Food Items
-  </h4>
-
-  <div className="bg-gray-50 rounded-lg p-4 space-y-2">
-
-    {Array.isArray(bulkOrder.items) ? (
-
-      bulkOrder.items.map((item, index) => (
-
-        <div
-          key={index}
-          className="flex items-center justify-between border-b border-gray-200 last:border-b-0 pb-2 last:pb-0"
-        >
-
-          <span className="font-medium text-gray-800">
-            {item.name}
-          </span>
-
-          <span className="font-semibold text-orange-600">
-            {item.quantityKg} Kg
-          </span>
-
+        <div className="text-5xl mb-4">
+          🎉
         </div>
 
-      ))
+        <p className="text-gray-900 font-semibold text-lg">
+          No bulk order enquiries found
+        </p>
 
-    ) : (
+        <p className="text-gray-500 mt-1">
+          Party and catering enquiries will appear here.
+        </p>
 
-      <p className="text-gray-700 whitespace-pre-line">
-        {bulkOrder.items}
-      </p>
+      </div>
 
     )}
 
   </div>
-
-</div>
-                    {/* Additional Message */}
-
-                    {bulkOrder.message && (
-
-                      <div className="mt-5">
-
-                        <h4 className="font-semibold text-gray-900 mb-2">
-                          Additional Message
-                        </h4>
-
-                        <div className="bg-gray-50 rounded-lg p-4 text-gray-700">
-                          {bulkOrder.message}
-                        </div>
-
-                      </div>
-
-                    )}
-
-                    {/* Enquiry ID */}
-
-                    <div className="border-t border-gray-200 mt-5 pt-5 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
-
-                      <span className="text-gray-500">
-                        Enquiry ID
-                      </span>
-
-                      <span className="text-sm font-mono text-gray-700 break-all">
-                        {bulkOrder._id}
-                      </span>
-
-                    </div>
-
-                  </div>
-
-                ))}
-
-              </div>
-
-            )}
-
-          {/* Empty */}
-
-          {!bulkOrdersLoading &&
-            bulkOrders.length === 0 && (
-
-              <div className="text-center py-10">
-
-                <p className="text-gray-500 text-lg">
-                  No bulk order enquiries found.
-                </p>
-
-              </div>
-
-            )}
-
-        </div>
-        )}
-
+)}
       </div>
 
     </main>

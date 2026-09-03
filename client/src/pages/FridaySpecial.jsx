@@ -87,14 +87,19 @@ function FridaySpecial() {
                 className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm"
               >
 
-                {/* Image */}
-                {item.image ? (
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    className="w-full h-52 object-cover"
-                  />
-                ) : (
+                {item.name === "Mutton Kheema" ? (
+  <img
+    src={muttonKheema}
+    alt={item.name}
+    className="w-full h-52 object-cover"
+  />
+) : item.image ? (
+  <img
+    src={item.image}
+    alt={item.name}
+    className="w-full h-52 object-cover"
+  />
+) : (
                   <div className="w-full h-52 bg-orange-100 flex items-center justify-center text-5xl">
                     🍽️
                   </div>

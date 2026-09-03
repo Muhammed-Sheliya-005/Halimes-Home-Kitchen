@@ -9,12 +9,12 @@ function Navbar() {
         <div className="flex items-center gap-3">
           <img
             src="/src/assets/logo (2).png"
-            alt="Halime's Home Kitchen Logo"
+            alt="Halima's Home Kitchen Logo"
             className="w-16 h-16 object-contain"
           />
 
           <h1 className="text-2xl font-bold">
-            Halime's Home Kitchen
+            Halima's Home Kitchen
           </h1>
         </div>
 

@@ -18,7 +18,7 @@ app.use("/api/orders", orderRoutes);
 app.use("/api/bulk-orders", bulkOrderRoutes);
 
 app.get("/", (req, res) => {
-  res.send("Halime's Home Kitchen API is running...");
+  res.send("Halima's Home Kitchen API is running...");
 });
 
 mongoose
@@ -29,7 +29,7 @@ mongoose
     const PORT = process.env.PORT || 5001;
 
     app.listen(PORT, () => {
-      console.log(`Halime's Home Kitchen server running on port ${PORT}`);
+      console.log(`Halima's Home Kitchen server running on port ${PORT}`);
     });
   })
   .catch((error) => {

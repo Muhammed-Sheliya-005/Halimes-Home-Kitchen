@@ -310,7 +310,7 @@ function Order() {
 
               <p className="text-gray-600 mt-2">
                 Thank you for ordering from
-                Halime's Home Kitchen.
+                Halima's Home Kitchen.
               </p>
 
             </div>
@@ -378,7 +378,7 @@ function Order() {
 
             <p className="text-gray-600 mt-3">
               Fresh homemade food delivered from
-              Halime's Home Kitchen.
+              Halima's Home Kitchen.
             </p>
 
           </div>

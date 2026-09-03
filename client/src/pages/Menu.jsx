@@ -48,7 +48,7 @@ function Menu() {
           </h1>
 
           <p className="text-gray-600 mt-3">
-            Fresh and delicious homemade food from Halime's Home Kitchen.
+            Fresh and delicious homemade food from Halima's Home Kitchen.
           </p>
 
         </div>

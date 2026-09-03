@@ -12,7 +12,7 @@ function Contact() {
         <div className="max-w-5xl mx-auto px-6 text-center">
 
           <p className="text-orange-600 font-semibold uppercase tracking-wide">
-            Halime's Home Kitchen
+            Halima's Home Kitchen
           </p>
 
           <h1 className="mt-3 text-4xl md:text-5xl font-bold text-gray-900">

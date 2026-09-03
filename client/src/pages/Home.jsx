@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 
+
 function Home() {
 
   const [specialItems, setSpecialItems] = useState([]);
@@ -37,61 +38,107 @@ useEffect(() => {
   return (
     <div className="min-h-screen bg-orange-50">
 
-      {/* ================= HERO SECTION ================= */}
-      <section className="max-w-7xl mx-auto px-6 py-20">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
+     {/* Hero Section */}
+<section className="relative overflow-hidden bg-[#fff8ef]">
 
-          {/* Left */}
-          <div>
+  <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 md:py-24">
 
-            <p className="text-orange-600 font-semibold mb-3">
-              Homemade Food • Catering • Bulk Orders
-            </p>
+    <div className="grid lg:grid-cols-[1fr_0.9fr] gap-12 lg:gap-16 items-center">
 
-            <h1 className="text-5xl md:text-6xl font-bold text-gray-900 leading-tight">
-              Homemade Taste,
-              <br />
-              Made With Love ❤️
-            </h1>
+      {/* Left Content */}
+      <div className="max-w-2xl">
 
-            <p className="mt-6 text-lg text-gray-600 max-w-xl leading-8">
-              Freshly prepared homemade food for everyday meals,
-              family gatherings, parties and special occasions.
-              Taste the warmth of food made with care and love.
-            </p>
+        <div className="flex items-center gap-3 mb-6">
+          <span className="w-10 h-[2px] bg-orange-600"></span>
 
-            <div className="mt-8 flex gap-4">
+          <p className="text-orange-600 font-bold tracking-[0.18em] uppercase text-sm">
+            Homemade Food • Catering • Bulk Orders
+          </p>
+        </div>
 
-              <a
-                href="/menu"
-                className="bg-orange-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-orange-700 transition"
-              >
-                View Menu
-              </a>
+        <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold text-gray-900 leading-[1.05] tracking-tight">
+          Homemade Taste,
+          <br />
 
-              <a
-                href="/bulk-order"
-                className="border border-orange-600 text-orange-600 px-6 py-3 rounded-lg font-semibold hover:bg-orange-100 transition"
-              >
-                Party / Bulk Order
-              </a>
+          <span className="text-orange-600">
+            Made With Love
+          </span>
 
-            </div>
+          <span className="ml-3">
+            ❤️
+          </span>
+        </h1>
 
-          </div>
+        <p className="mt-7 text-lg md:text-xl text-gray-600 leading-relaxed max-w-xl">
+          Freshly prepared homemade food for everyday meals, family
+          gatherings, parties and special occasions. Taste the warmth of
+          food made with care and love.
+        </p>
 
+        {/* Buttons */}
+        <div className="mt-9 flex flex-wrap gap-4">
 
-          {/* Right - Food Image */}
-          <div className="bg-white rounded-3xl shadow-lg p-5">
-  <img
-    src="/src/assets/halimes-home-kitchen.png"
-    alt="Halime's Home Kitchen"
-    className="w-full h-[500px] object-cover rounded-2xl"
-  />
-</div>
+          <a
+            href="/menu"
+            className="inline-flex items-center justify-center bg-orange-600 text-white px-7 py-3.5 rounded-xl font-bold hover:bg-orange-700 transition-all duration-200 shadow-md hover:shadow-lg"
+          >
+            View Menu
+            <span className="ml-2">→</span>
+          </a>
+
+          <a
+            href="/bulk-order"
+            className="inline-flex items-center justify-center border-2 border-orange-600 text-orange-600 px-7 py-3.5 rounded-xl font-bold hover:bg-orange-600 hover:text-white transition-all duration-200"
+          >
+            Party / Bulk Order
+          </a>
 
         </div>
-      </section>
+
+        {/* Small Trust Info */}
+        <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-gray-600">
+
+          <div className="flex items-center gap-2">
+            <span className="text-orange-600 text-lg">✓</span>
+            Freshly Prepared
+          </div>
+
+          <div className="flex items-center gap-2">
+            <span className="text-orange-600 text-lg">✓</span>
+            Homemade Taste
+          </div>
+
+          <div className="flex items-center gap-2">
+            <span className="text-orange-600 text-lg">✓</span>
+            Party Orders
+          </div>
+
+        </div>
+
+      </div>
+
+
+      {/* Right Food Image */}
+      <div className="relative">
+
+        {/* Decorative background */}
+        <div className="absolute -top-8 -right-8 w-40 h-40 bg-orange-200/40 rounded-full blur-2xl"></div>
+
+        <div className="absolute -bottom-8 -left-8 w-32 h-32 bg-orange-300/30 rounded-full blur-2xl"></div>
+
+        <img
+          src="/images/home-food.jpg"
+          alt="Homemade Food"
+          className="relative w-full h-[420px] md:h-[500px] lg:h-[560px] object-cover rounded-[2rem] shadow-2xl"
+        />
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
 
 
       {/* ================= TODAY'S SPECIAL ================= */}
@@ -149,7 +196,7 @@ useEffect(() => {
           <div className="text-center mb-10">
 
             <h2 className="text-4xl font-bold text-gray-900">
-              Why Choose Halime's?
+              Why Choose Halima's?
             </h2>
 
           </div>
@@ -197,13 +244,13 @@ useEffect(() => {
                 </div>
 
                 <h2 className="text-2xl font-black">
-                  Halime's Home Kitchen
+                  Halima's Home Kitchen
                 </h2>
 
               </div>
 
               <p className="text-gray-300 leading-8 max-w-md">
-                Halime's Home Kitchen brings delicious homemade food
+                Halima's Home Kitchen brings delicious homemade food
                 prepared with care and love. We serve fresh meals for
                 everyday dining, family gatherings, parties and special
                 occasions.
@@ -298,7 +345,7 @@ useEffect(() => {
                   </h4>
 
                   <p className="text-gray-300 mt-1 leading-7">
-                    Mumbai, Maharashtra
+                    versova Andheri (W) Mumbai, Maharashtra
                   </p>
 
                 </div>
@@ -316,11 +363,12 @@ useEffect(() => {
                 <div>
 
                   <h4 className="font-bold text-lg">
-                    Phone
+                    Phone Number
                   </h4>
 
                   <p className="text-gray-300 mt-1">
-                    Contact us for orders & enquiries
+                    + 91 9004013660
+                    + 91 9769162511
                   </p>
 
                 </div>
@@ -342,7 +390,7 @@ useEffect(() => {
                   </h4>
 
                   <p className="text-gray-300 mt-1">
-                    Available through our Contact page
+                    Jagralahamdan@2005gmail.com
                   </p>
 
                 </div>
@@ -364,7 +412,7 @@ useEffect(() => {
             <div className="flex flex-col md:flex-row items-center justify-between gap-3">
 
               <p className="text-gray-500 text-sm text-center md:text-left">
-                © 2026 Halime's Home Kitchen. All rights reserved.
+                © 2026 Halima's Home Kitchen. All rights reserved.
               </p>
 
               <a
@@ -393,10 +441,21 @@ function FoodCard({ name, description, image, price }) {
   return (
     <div className="bg-orange-50 rounded-2xl p-6 border border-orange-100 hover:shadow-lg hover:-translate-y-1 transition">
 
-     {image ? (
+      {image ? (
   <img
     src={image}
     alt={name}
+    className="w-full h-48 object-cover rounded-xl"
+    onError={(e) => {
+      if (name === "Mutton Nihari") {
+        e.currentTarget.src = MuttonNihariImage;
+      }
+    }}
+  />
+) : name === "Mutton Nihari" ? (
+  <img
+   src="/mutton-nihari.jpg"
+    alt="Mutton Nihari"
     className="w-full h-48 object-cover rounded-xl"
   />
 ) : (
@@ -405,24 +464,24 @@ function FoodCard({ name, description, image, price }) {
   </div>
 )}
 
-<h3 className="text-xl font-bold mt-5 text-gray-900">
-  {name}
-</h3>
-
-{price !== undefined && (
-  <p className="text-orange-600 font-bold mt-2">
-    ₹{price}
-  </p>
-)}
-
+      {/* Food Name */}
       <h3 className="text-xl font-bold mt-5 text-gray-900">
         {name}
       </h3>
 
+      {/* Price */}
+      {price !== undefined && (
+        <p className="text-orange-600 font-bold mt-2">
+          ₹{price}
+        </p>
+      )}
+
+      {/* Description */}
       <p className="text-gray-600 mt-2">
         {description}
       </p>
 
+      {/* Order Button */}
       <a
         href="/order"
         className="inline-block mt-4 text-orange-600 font-semibold hover:text-orange-700"
@@ -433,7 +492,6 @@ function FoodCard({ name, description, image, price }) {
     </div>
   );
 }
-
 
 /* ================= FEATURE CARD ================= */
 
